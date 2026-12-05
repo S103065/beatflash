@@ -137,9 +137,11 @@ public class BeatService extends Service {
 
             double rms = Math.sqrt(e);
             double factor = 2.2 - 1.05 * (sensitivity / 100.0);
+            double floor = 600 - 4.0 * sensitivity;
             long now = System.currentTimeMillis();
 
-            if (filled >= 10 && rms > 100 && e > avg * factor
+            if (filled >= 10 && rms > floor && Math.sqrt(avg) > floor * 0.4
+                    && e > avg * factor
                     && now - lastFlash > MIN_BEAT_GAP_MS) {
                 lastFlash = now;
                 lastBeat = now;
